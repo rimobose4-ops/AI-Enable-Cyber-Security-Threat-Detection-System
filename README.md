@@ -1,0 +1,2 @@
+# AI-Enable-Cyber-Security-Threat-Detection-System
+AI Enabled Cybersecurity Threat Detection System Using Machine Learning-This project is a simplified, academic-friendly Intrusion Detection System (IDS) web application that monitors uploaded security event logs (CSV), learns patterns of normal behavior using Machine Learning, detects suspicious/malicious activities, and generates alerts and report
