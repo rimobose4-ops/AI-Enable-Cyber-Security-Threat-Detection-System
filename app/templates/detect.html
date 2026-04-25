@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Threat Detection Results</h3>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    {% if not has_model %}
+      <div class="alert alert-warning">No trained model found. Please train a model first.</div>
+      <a class="btn btn-primary" href="{{ url_for('main.train_get') }}">Go to Training</a>
+    {% else %}
+      <form method="post" action="{{ url_for('main.detect_post') }}" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Upload Dataset (CSV)</label>
+          <input class="form-control" type="file" name="dataset" accept=".csv" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Run Detection</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

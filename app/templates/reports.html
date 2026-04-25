@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Report Generation</h3>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <p class="text-muted mb-2">Generate/export alerts history for documentation and viva.</p>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-primary" href="{{ url_for('main.report_alerts_csv') }}">Export Alerts CSV</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('main.report_alerts_pdf') }}">Export Alerts PDF</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+body {
+	background-color: #050a0f;
+	background-image: url("bg.svg");
+	background-size: cover;
+	background-attachment: fixed;
+	background-position: center;
+}
+
+/* Page titles (outside cards) need light text on dark background */
+main.container > h1,
+main.container > h2,
+main.container > h3,
+main.container > h4,
+main.container > h5,
+main.container > h6 {
+	color: #f8f9fa;
+	font-weight: 700;
+}
+
+main.container > h3 {
+	font-size: 2.05rem;
+}
+
+main.container > h5 {
+	font-size: 1.25rem;
+}
+
+.app-title-strip {
+	background: rgba(0, 0, 0, 0.45);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-icon {
+	width: 34px;
+	height: 34px;
+}
+
+.project-title {
+	letter-spacing: 0.4px;
+	text-shadow: 0 1px 10px rgba(0, 255, 154, 0.15);
+}
+
+.card {
+	border-radius: 12px;
+}
+
+main.container {
+	position: relative;
+}
+pre { margin: 0; }

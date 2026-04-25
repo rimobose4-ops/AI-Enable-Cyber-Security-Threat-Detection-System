@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Admin Dashboard</h3>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h5>Users</h5>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Email</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in users %}
+                <tr>
+                  <td>{{ u.username }}</td>
+                  <td>{{ u.role }}</td>
+                  <td>{{ u.email or '-' }}</td>
+                  <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h5>Model Runs</h5>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Algorithm</th>
+                <th>Status</th>
+                <th>Dataset</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in runs %}
+                <tr>
+                  <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                  <td>{{ r.algorithm }}</td>
+                  <td>{{ r.status }}</td>
+                  <td>{{ r.dataset_name or '-' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

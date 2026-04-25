@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Model Training Status</h3>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Train a Model</h5>
+        <form method="post" action="{{ url_for('main.train_post') }}" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Upload Dataset (CSV)</label>
+            <input class="form-control" type="file" name="dataset" accept=".csv" required />
+            <div class="form-text">Use labeled datasets with a column like <code>label</code> (0/1) for evaluation metrics.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Algorithm</label>
+            <select class="form-select" name="algorithm">
+              <option value="isolation_forest" selected>Isolation Forest (Anomaly Detection)</option>
+              <option value="random_forest">Random Forest (Requires Label Column)</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Isolation Forest Contamination</label>
+            <input class="form-control" name="contamination" type="number" min="0.01" max="0.5" step="0.01" value="0.05" />
+            <div class="form-text">Typical values: 0.02 to 0.10</div>
+          </div>
+          <button class="btn btn-success w-100" type="submit">Start Training</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Latest Run</h5>
+        {% if model_run %}
+          <div><strong>{{ model_run.algorithm }}</strong> — {{ model_run.status }}</div>
+          <div class="text-muted small">{{ model_run.created_at.strftime('%Y-%m-%d %H:%M:%S') }} | dataset: {{ model_run.dataset_name }}</div>
+          <hr />
+          {% if metrics %}
+            <pre class="bg-light p-3 rounded small">{{ metrics | tojson(indent=2) }}</pre>
+          {% else %}
+            <div class="text-muted">No metrics available.</div>
+          {% endif %}
+        {% else %}
+          <div class="text-muted">No model run yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071016"/>
+      <stop offset="1" stop-color="#020508"/>
+    </linearGradient>
+    <pattern id="p" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" fill="none"/>
+      <g fill="#00ff9a" fill-opacity="0.10" font-family="monospace" font-size="14">
+        <text x="10" y="22">01001001</text>
+        <text x="10" y="44">10110110</text>
+        <text x="10" y="66">00101101</text>
+        <text x="10" y="88">11001010</text>
+        <text x="10" y="110">01100011</text>
+        <text x="10" y="132">10011001</text>
+      </g>
+      <g stroke="#00ff9a" stroke-opacity="0.12" stroke-width="1">
+        <path d="M120 0 V160"/>
+        <path d="M0 120 H160"/>
+      </g>
+    </pattern>
+    <radialGradient id="glow" cx="40%" cy="30%" r="65%">
+      <stop offset="0" stop-color="#00ff9a" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#00ff9a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <rect width="1600" height="900" fill="url(#p)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <g stroke="#00ff9a" stroke-opacity="0.10" stroke-width="2">
+    <path d="M80 780 C 420 620, 640 860, 980 700 S 1320 640, 1520 740" fill="none"/>
+    <path d="M60 220 C 360 120, 620 320, 940 200 S 1300 120, 1540 260" fill="none"/>
+  </g>
+</svg>

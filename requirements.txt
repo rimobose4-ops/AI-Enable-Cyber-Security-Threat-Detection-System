@@ -1,0 +1,10 @@
+flask
+flask-login
+flask-sqlalchemy
+python-dotenv
+pandas
+numpy
+scikit-learn
+joblib
+reportlab
+pytest
